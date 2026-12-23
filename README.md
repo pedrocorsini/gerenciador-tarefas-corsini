@@ -1,107 +1,57 @@
-<div align="center">
+# Gerenciador de tarefas — Angular pt. 1 e pt. 2
 
-# Olá, sou Pedro Corsini
+Repositório com duas versões de um gerenciador de tarefas desenvolvido durante a capacitação de Angular. A primeira versão usa `localStorage`; a segunda evolui a aplicação para consumir uma API REST local com JSON Server.
 
-### Estudante de Engenharia de Computação na UNIFEI
+## Versões
 
-</div>
+| Etapa | Projeto | Persistência | Destaques |
+| --- | --- | --- | --- |
+| Angular pt. 1 (semana 05) | [`semana-05-angular/gerenciador-tarefas-v1`](semana-05-angular/gerenciador-tarefas-v1/) | `localStorage` | CRUD de tarefas, quadro por status, filtros de status e prioridade e página de detalhes. |
+| Angular pt. 2 (semana 06) | [`semana-06-angular/gerenciador-tarefas-v2`](semana-06-angular/gerenciador-tarefas-v2/) | API local com JSON Server | CRUD via HTTP, visão de prazos, formulário reativo, tema claro/escuro, rotas lazy, guard e interceptor. |
 
-## Sobre mim
+## Funcionalidades
 
-Sou **estudante de Engenharia de Computação na Universidade Federal de Itajubá (UNIFEI)** e tenho interesse em como software e hardware se integram para criar sistemas eficientes.
+Nas duas versões, as tarefas podem ser cadastradas, editadas, avançadas entre os status Pendente, Em andamento e Concluída e removidas. Cada tarefa tem título, descrição opcional, prioridade e prazo opcional. O quadro oferece filtros por status e prioridade, e cada tarefa tem uma página de detalhes.
 
-🖥️ Atualmente, sou trainee na **equipe Desktop da Asimov Jr.**;<br>
-🐝 Ex-membro da **[Black Bee Drones](https://www.instagram.com/blackbeedrones)**, equipe de drones autônomos da UNIFEI;<br>
-🤖 Interessado por **desenvolvimento de software**, **sistemas embarcados** e **drones**;<br>
-🌎 **Certificação Cambridge nível B2** em inglês.
+A pt. 2 acrescenta estatísticas de tarefas, agrupamento de tarefas abertas por prazo (atrasadas, hoje, próximos sete dias, mais adiante e sem prazo) e uma tela de acesso local para demonstração. Essa tela não implementa autenticação por senha.
+
+## Como executar
+
+É necessário ter Node.js e npm instalados. Os projetos são independentes; execute os comandos na pasta da versão que deseja iniciar.
+
+### Angular pt. 1
+
+```bash
+cd semana-05-angular/gerenciador-tarefas-v1
+npm ci
+npm start
+```
+
+Abra [`http://localhost:4200/`](http://localhost:4200/). As tarefas ficam salvas no armazenamento local do navegador.
+
+### Angular pt. 2
+
+Instale as dependências do projeto e inicie a API local:
+
+```bash
+cd semana-06-angular/gerenciador-tarefas-v2
+npm ci
+npx json-server --watch db.json --port 3333
+```
+
+Em outro terminal, na mesma pasta, inicie o Angular:
+
+```bash
+npm start
+```
+
+A aplicação fica em [`http://localhost:4200/`](http://localhost:4200/) e a API de tarefas em [`http://localhost:3333/tasks`](http://localhost:3333/tasks). O JSON Server grava as alterações em `db.json`.
 
 ## Tecnologias
 
-<div align="center">
+- Angular e TypeScript, com componentes standalone e Angular Router.
+- Signals para estado da interface; na pt. 2, HttpClient e RxJS para acessar a API.
+- Tailwind CSS v4 para estilos e layout responsivo.
+- `localStorage` na pt. 1; JSON Server na pt. 2.
 
-<table>
-  <tr>
-    <td><strong>Linguagens</strong></td>
-    <td>
-      <a href="https://www.open-std.org/jtc1/sc22/wg14/"><img src="https://skillicons.dev/icons?i=c" width="44" height="44" alt="C"></a>
-      <a href="https://cplusplus.com"><img src="https://skillicons.dev/icons?i=cpp" width="44" height="44" alt="C++"></a>
-      <a href="https://www.python.org"><img src="https://skillicons.dev/icons?i=python" width="44" height="44" alt="Python"></a>
-      <a href="https://www.java.com"><img src="https://skillicons.dev/icons?i=java" width="44" height="44" alt="Java"></a>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Frameworks e bibliotecas</strong></td>
-    <td>
-      <a href="https://spring.io/projects/spring-boot"><img src="https://skillicons.dev/icons?i=spring" width="44" height="44" alt="Spring Boot"></a>
-      <a href="https://opencv.org"><img src="https://skillicons.dev/icons?i=opencv" width="44" height="44" alt="OpenCV"></a>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Ferramentas e hardware</strong></td>
-    <td>
-      <a href="https://git-scm.com"><img src="https://skillicons.dev/icons?i=git" width="44" height="44" alt="Git"></a>
-      <a href="https://maven.apache.org"><img src="https://skillicons.dev/icons?i=maven" width="44" height="44" alt="Maven"></a>
-      <a href="https://code.visualstudio.com"><img src="https://skillicons.dev/icons?i=vscode" width="44" height="44" alt="Visual Studio Code"></a>
-      <a href="https://www.raspberrypi.com"><img src="https://skillicons.dev/icons?i=raspberrypi" width="44" height="44" alt="Raspberry Pi"></a>
-    </td>
-  </tr>
-</table>
-
-</div>
-
-## Cronograma da Capacitação
-
-<div align="center">
-
-| Semanas | Período | Conteúdo | Progresso |
-| --- | --- | --- | --- |
-| Semana 1 | 03/11 a 10/11 | [Git e GitHub](semana-01-git/) | ✅ Concluído |
-| Semana 2 | 10/11 a 17/11 | [HTML e CSS](semana-02-html-css/) | ✅ Concluído |
-| Semana 3 | 17/11 a 01/12 | [TypeScript](semana-03-typescript/) | ✅ Concluído |
-| Semana 4 | 01/12 a 08/12 | [Tailwind CSS](semana-04-tailwind/) | ✅ Concluído |
-| Semana 5 | 08/12 a 15/12 | [Angular — Parte 1](semana-05-angular/) | ✅ Concluído |
-| Semana 6 | 15/12 a 22/12 | Angular — Parte 2 | ⬜ Não iniciado |
-| — | 23/12 a 04/01 | Recesso de fim de ano | — |
-| Semana 7 | 05/01 a 12/01 | Firebase | ⬜ Não iniciado |
-| Semana 8 | 12/01 a 19/01 | MongoDB — Parte 1 | ⬜ Não iniciado |
-| Semana 9 | 19/01 a 26/01 | MongoDB — Parte 2 | ⬜ Não iniciado |
-| Semana 10 | 26/01 a 29/01 | Notion | ⬜ Não iniciado |
-| Semanas 11–12 | 02/02 a 16/02 | Projeto final | ⬜ Não iniciado |
-
-</div>
-
-## Estrutura do projeto
-
-```text
-capacitacao-asimov-corsini/
-├── semana-01-git/
-├── semana-02-html-css/
-├── semana-03-typescript/
-├── semana-04-tailwind/
-└── README.md
-```
-
-## Estatísticas do GitHub
-
-<div align="center">
-
-<a href="https://github.com/pedrocorsini">
-  <img src="https://readme-stats-six-ivory-52.vercel.app/api?username=pedrocorsini&show_icons=true&theme=tokyonight&hide_border=true&border_radius=12" height="165" alt="Estatísticas de Pedro Corsini no GitHub">
-</a>
-<a href="https://github.com/pedrocorsini">
-  <img src="https://readme-stats-six-ivory-52.vercel.app/api/top-langs/?username=pedrocorsini&layout=compact&theme=tokyonight&hide_border=true&border_radius=12" height="165" alt="Linguagens mais usadas nos repositórios de Pedro Corsini">
-</a>
-
-</div>
-
-<br>
-
-<div align="center">
-
-**Contatos**<br>
-
-<a href="https://br.linkedin.com/in/pedrocorsini"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:pedrocorsini013@gmail.com"><img src="https://img.shields.io/badge/Email-334155?style=flat-square&logo=gmail&logoColor=white" alt="Envie-me um e-mail"></a>
-<a href="https://www.instagram.com/corsiniz__"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
-
-</div>
+Ambos os projetos incluem scripts de desenvolvimento e build pelo Angular CLI. Para gerar o build de uma versão, entre na pasta correspondente e execute `npm run build`.
